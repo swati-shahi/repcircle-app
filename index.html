@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050706" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>RepCircle</title>
+</head>
+<body>
+  <div id="toast" class="toast hidden"></div>
+
+  <div class="app-frame">
+    <header class="app-header">
+      <div>
+        <div class="app-title">RepCircle</div>
+        <div class="app-sub">Every rep moves you forward</div>
+      </div>
+      <button id="install-btn" class="pill-btn hidden">Install app</button>
+    </header>
+
+    <main id="view-window">
+      <section class="surface">
+        <div class="app-sub">CIRCADIAN WINDOW</div>
+        <div id="window-title" class="metric">12 min</div>
+        <div id="window-note" class="app-sub"></div>
+        <div id="window-chips" class="chip-row"></div>
+        <div id="block-list"></div>
+        <button id="log-btn" class="btn-lime" style="margin-top:12px;">Drop silent proof (+1 rep)</button>
+        <button id="pass-btn" class="btn-ghost">Use no-guilt comeback reset</button>
+      </section>
+
+      <section class="surface">
+        <div class="row" style="border:none;padding:0;">
+          <span class="app-sub">PERSONAL RHYTHM</span>
+          <strong id="my-reps">0 reps</strong>
+        </div>
+        <div class="meter"><div id="my-bar" style="width:0%"></div></div>
+      </section>
+    </main>
+
+    <main id="view-circle" class="hidden">
+      <section class="surface">
+        <div class="app-sub">CIRCLE COVER POOL (NO LEADERBOARDS)</div>
+        <div id="pool-count" class="metric">2 / 3 passes</div>
+        <div class="app-sub">Friends can cover a missed day so nobody resets to zero.</div>
+        <div class="meter"><div id="pool-bar" style="width:66%"></div></div>
+      </section>
+      <section id="circle-list" class="surface"></section>
+    </main>
+
+    <main id="view-plate" class="hidden">
+      <section class="surface">
+        <div class="app-sub">GHAR-KA-KHANA CHECK-IN</div>
+        <div class="chip-row">
+          <button class="chip preset" data-meal="2 rotis, dal, paneer">Roti + dal + paneer</button>
+          <button class="chip preset" data-meal="Curd rice + fruit">Curd rice + fruit</button>
+          <button class="chip preset" data-meal="Poha + peanuts">Poha + peanuts</button>
+        </div>
+        <input id="meal-input" placeholder="What did you actually eat?" />
+        <button id="save-meal" class="btn-lime" style="margin-top:10px;">Save plate note</button>
+        <div id="meal-summary" class="app-sub" style="margin-top:10px;"></div>
+      </section>
+    </main>
+
+    <nav class="dock">
+      <button data-tab="window" class="active">Window</button>
+      <button data-tab="circle">Circle</button>
+      <button data-tab="plate">Plate</button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
